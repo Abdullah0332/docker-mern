@@ -1,19 +1,25 @@
 {
-  "name": "server",
-  "version": "1.0.0",
-  "description": "",
+  "name": "docker-mern-server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Express and Mongoose API for the posts app",
   "main": "index.js",
-  "scripts": {
-    "start": "node index.js",
-    "dev": "nodemon index.js"
-  },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env index.js",
+    "dev": "node --env-file-if-exists=.env --watch index.js",
+    "test": "node --test"
+  },
   "dependencies": {
-    "cors": "^2.8.5",
-    "dotenv": "^10.0.0",
-    "express": "^4.17.2",
-    "mongoose": "^6.1.5"
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^12.1.0",
+    "supertest": "^7.3.2"
   }
 }

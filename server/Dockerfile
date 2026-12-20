@@ -1,20 +1,17 @@
-#  Dockerfile for Node Express Backend
+FROM node:26-alpine
 
-FROM node:alpine
-
-# Create App Directory
-RUN mkdir -p /usr/src/app
+ENV NODE_ENV=production
 WORKDIR /usr/src/app
 
-# Install Dependencies
 COPY package*.json ./
+RUN npm ci --omit=dev
 
-RUN npm install
-
-# Copy app source code
 COPY . .
 
-# Exports
-EXPOSE 5000
+USER node
+EXPOSE 5001
 
-CMD ["npm","start"]
+HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=5 \
+  CMD node -e "fetch('http://127.0.0.1:' + (process.env.PORT || 5001) + '/health').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+
+CMD ["node", "index.js"]
