@@ -85,9 +85,9 @@ The server tests start an in-memory MongoDB through `mongodb-memory-server`, so 
 
 `.github/workflows/ci.yml` runs the tests and the client build on Node.js 22 and 26, and runs `docker compose build` in a separate job.
 
-## What was not run
+## What was run and what was not
 
-The Dockerfiles, `client/nginx.conf` and `docker-compose.yml` were written without being built or started, because Docker was not available on the machine used for the update. This covers the image builds, the healthchecks and the nginx proxy to the server. The CI workflow has not been executed either. The server tests, the client tests and the client build were run locally on Node.js 24.
+The server tests, the client tests and the client build pass in GitHub Actions on Node.js 22 and 26, and locally on Node.js 24. The Docker images build in GitHub Actions. The containers have not been started together, so the healthchecks and the nginx proxy to the server are untested.
 
 ## Limitations
 
